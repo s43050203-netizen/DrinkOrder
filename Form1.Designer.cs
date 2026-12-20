@@ -584,7 +584,6 @@
         private RadioButton rdoIceFull;
         private Button btnCalc;
         private Label lblTotal;
-        private RadioButton radioButton1;
         private CheckBox chkPudding;
         private CheckBox chkCoconut;
         private CheckBox chkPearl;
