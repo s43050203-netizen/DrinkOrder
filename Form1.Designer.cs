@@ -33,6 +33,7 @@
             rdoLarge = new RadioButton();
             rdoMedium = new RadioButton();
             groupBox2 = new GroupBox();
+            checkBox1 = new CheckBox();
             chkCoconut = new CheckBox();
             chkPearl = new CheckBox();
             chkPudding = new CheckBox();
@@ -111,10 +112,10 @@
             rdoLarge.Location = new Point(315, 37);
             rdoLarge.Margin = new Padding(5);
             rdoLarge.Name = "rdoLarge";
-            rdoLarge.Size = new Size(134, 29);
+            rdoLarge.Size = new Size(107, 24);
             rdoLarge.TabIndex = 1;
             rdoLarge.TabStop = true;
-            rdoLarge.Text = "大杯 (50元)";
+            rdoLarge.Text = "大杯 (55元)";
             rdoLarge.UseVisualStyleBackColor = true;
             // 
             // rdoMedium
@@ -123,7 +124,7 @@
             rdoMedium.Location = new Point(31, 37);
             rdoMedium.Margin = new Padding(5);
             rdoMedium.Name = "rdoMedium";
-            rdoMedium.Size = new Size(134, 29);
+            rdoMedium.Size = new Size(107, 24);
             rdoMedium.TabIndex = 0;
             rdoMedium.TabStop = true;
             rdoMedium.Text = "中杯 (40元)";
@@ -131,6 +132,7 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(checkBox1);
             groupBox2.Controls.Add(chkCoconut);
             groupBox2.Controls.Add(chkPearl);
             groupBox2.Controls.Add(chkPudding);
@@ -143,13 +145,25 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "2. 加料區 (可複選)";
             // 
+            // checkBox1
+            // 
+            checkBox1.AutoSize = true;
+            checkBox1.Location = new Point(361, 47);
+            checkBox1.Margin = new Padding(4);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(108, 24);
+            checkBox1.TabIndex = 6;
+            checkBox1.Text = "豆花  (+15)";
+            checkBox1.UseVisualStyleBackColor = true;
+            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
+            // 
             // chkCoconut
             // 
             chkCoconut.AutoSize = true;
-            chkCoconut.Location = new Point(169, 47);
+            chkCoconut.Location = new Point(143, 47);
             chkCoconut.Margin = new Padding(4);
             chkCoconut.Name = "chkCoconut";
-            chkCoconut.Size = new Size(130, 29);
+            chkCoconut.Size = new Size(104, 24);
             chkCoconut.TabIndex = 4;
             chkCoconut.Text = "椰果 (+10)";
             chkCoconut.UseVisualStyleBackColor = true;
@@ -160,7 +174,7 @@
             chkPearl.Location = new Point(31, 47);
             chkPearl.Margin = new Padding(4);
             chkPearl.Name = "chkPearl";
-            chkPearl.Size = new Size(130, 29);
+            chkPearl.Size = new Size(104, 24);
             chkPearl.TabIndex = 3;
             chkPearl.Text = "珍珠 (+10)";
             chkPearl.UseVisualStyleBackColor = true;
@@ -168,12 +182,12 @@
             // chkPudding
             // 
             chkPudding.AutoSize = true;
-            chkPudding.Location = new Point(315, 47);
+            chkPudding.Location = new Point(249, 47);
             chkPudding.Margin = new Padding(4);
             chkPudding.Name = "chkPudding";
-            chkPudding.Size = new Size(130, 29);
+            chkPudding.Size = new Size(104, 24);
             chkPudding.TabIndex = 5;
-            chkPudding.Text = "布丁 (+15)";
+            chkPudding.Text = "布丁 (+20)";
             chkPudding.UseVisualStyleBackColor = true;
             // 
             // groupBox3
@@ -196,7 +210,7 @@
             rdoSugarFree.Location = new Point(319, 37);
             rdoSugarFree.Margin = new Padding(5);
             rdoSugarFree.Name = "rdoSugarFree";
-            rdoSugarFree.Size = new Size(73, 29);
+            rdoSugarFree.Size = new Size(59, 24);
             rdoSugarFree.TabIndex = 2;
             rdoSugarFree.TabStop = true;
             rdoSugarFree.Text = "無糖";
@@ -208,7 +222,7 @@
             rdoSugarHalf.Location = new Point(169, 37);
             rdoSugarHalf.Margin = new Padding(5);
             rdoSugarHalf.Name = "rdoSugarHalf";
-            rdoSugarHalf.Size = new Size(73, 29);
+            rdoSugarHalf.Size = new Size(59, 24);
             rdoSugarHalf.TabIndex = 1;
             rdoSugarHalf.TabStop = true;
             rdoSugarHalf.Text = "半糖";
@@ -220,7 +234,7 @@
             rdoSugarFull.Location = new Point(31, 37);
             rdoSugarFull.Margin = new Padding(5);
             rdoSugarFull.Name = "rdoSugarFull";
-            rdoSugarFull.Size = new Size(93, 29);
+            rdoSugarFull.Size = new Size(75, 24);
             rdoSugarFull.TabIndex = 0;
             rdoSugarFull.TabStop = true;
             rdoSugarFull.Text = "正常糖";
@@ -246,7 +260,7 @@
             rdoIceFree.Location = new Point(319, 37);
             rdoIceFree.Margin = new Padding(5);
             rdoIceFree.Name = "rdoIceFree";
-            rdoIceFree.Size = new Size(73, 29);
+            rdoIceFree.Size = new Size(59, 24);
             rdoIceFree.TabIndex = 2;
             rdoIceFree.TabStop = true;
             rdoIceFree.Text = "去冰";
@@ -258,7 +272,7 @@
             rdoIceLess.Location = new Point(169, 37);
             rdoIceLess.Margin = new Padding(5);
             rdoIceLess.Name = "rdoIceLess";
-            rdoIceLess.Size = new Size(73, 29);
+            rdoIceLess.Size = new Size(59, 24);
             rdoIceLess.TabIndex = 1;
             rdoIceLess.TabStop = true;
             rdoIceLess.Text = "少冰";
@@ -270,7 +284,7 @@
             rdoIceFull.Location = new Point(31, 37);
             rdoIceFull.Margin = new Padding(5);
             rdoIceFull.Name = "rdoIceFull";
-            rdoIceFull.Size = new Size(93, 29);
+            rdoIceFull.Size = new Size(75, 24);
             rdoIceFull.TabIndex = 0;
             rdoIceFull.TabStop = true;
             rdoIceFull.Text = "正常冰";
@@ -282,7 +296,7 @@
             btnCalc.Margin = new Padding(4);
             btnCalc.Name = "btnCalc";
             btnCalc.Size = new Size(180, 43);
-            btnCalc.TabIndex = 4;
+            btnCalc.TabIndex = 0;
             btnCalc.Text = "計算總價";
             btnCalc.UseVisualStyleBackColor = true;
             btnCalc.Click += btnCalc_Click;
@@ -504,7 +518,7 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(12F, 25F);
+            AutoScaleDimensions = new SizeF(10F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(579, 770);
             Controls.Add(pictureBox20);
@@ -608,5 +622,6 @@
         private PictureBox pictureBox18;
         private PictureBox pictureBox19;
         private PictureBox pictureBox20;
+        private CheckBox checkBox1;
     }
 }

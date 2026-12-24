@@ -9,7 +9,9 @@ namespace WinFormsApp1
         public Form1()
         {
             InitializeComponent(); //初始化所有放在設計畫面上的元件
-            ApplyTheme(); // 簡單來說的話就是類似美術包的東西,不跟程式寫在一起是因為這樣方便改
+            ApplyTheme();// 簡單來說的話就是類似美術包的東西,不跟程式寫在一起是因為這樣方便改
+            rdoMedium.Checked = false; // 強制取消中杯勾選
+          
         }
 
         // --- 自動美化介面（不用自己慢慢改屬性） ---
@@ -18,7 +20,7 @@ namespace WinFormsApp1
             // 1. 視窗整體底色、字體、鎖定最大化
             this.BackColor = Color.FromArgb(253, 248, 242); // 牛奶燕麥色
             this.Font = new Font("微軟正黑體", 10.5F, FontStyle.Regular);
-            this.MaximizeBox = false;// 鎖定最大化能跟著頁面放大放大不會因為頁面放大然顏色還跟沒放大前一樣小
+            this.MaximizeBox = false;// 鎖定最大化能跟著頁面放大,但放大不會因為頁面放大然顏色還跟沒放大前一樣小
             this.StartPosition = FormStartPosition.CenterScreen; // 執行時自動出現在螢幕正中間
 
             // 2. 美化 4 個群組框與裡面的選項
@@ -73,7 +75,7 @@ namespace WinFormsApp1
             }
             else if (rdoLarge.Checked == true)//如果大杯被選到的話
             {
-                total = 50;
+                total = 55;
                 sizeText = "大杯";
             }
             else
@@ -83,10 +85,17 @@ namespace WinFormsApp1
             }
 
             // --- 2. 判斷加料（獨立 if，可複選累加） ---
+
+            if (checkBox1.Checked == true)//如果豆花被選到的話
+            {
+                total = total + 15;//總價變成總價+15
+                toppingsText = toppingsText + "豆花 ";//文字變成加料 豆花
+            }
+
             if (chkPearl.Checked == true)//如果珍珠被選到的話
             {
                 total = total + 10;//總價變成總價+10
-                toppingsText = toppingsText + "珍珠 ";//加料文字變成加料文字+珍珠
+                toppingsText = toppingsText + "珍珠 ";//文字變成加料文字+珍珠
             }
             if (chkCoconut.Checked == true)
             {
@@ -95,7 +104,7 @@ namespace WinFormsApp1
             }
             if (chkPudding.Checked == true)
             {
-                total = total + 15;
+                total = total + 20;
                 toppingsText = toppingsText + "布丁 ";
             }
 
@@ -172,6 +181,11 @@ namespace WinFormsApp1
         }
 
         private void pictureBox5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
 
         }
